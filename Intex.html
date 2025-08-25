@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz with Python Image Carousel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f4f7fa;
+    }
+    h1 {
+      text-align: center;
+      color: #0a4d6c;
+    }
+
+    /* Carousel Styling */
+    .carousel {
+      margin: 20px auto;
+      max-width: 800px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .carousel img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: none;
+    }
+    .carousel img.active {
+      display: block;
+    }
+
+    /* Quiz Styling */
+    .quiz-container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin: 15px 0;
+    }
+    .question p {
+      font-weight: bold;
+    }
+    .question label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #0a4d6c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #097bbf;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Media Queries for Responsive Design */
+    @media (max-width: 1024px) {
+      .carousel img {
+        height: 300px;
+      }
+    }
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .quiz-container {
+        padding: 15px;
+      }
+      .carousel img {
+        height: 250px;
+      }
+      button {
+        width: 100%;
+      }
+    }
+    @media (max-width: 480px) {
+      .carousel img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Quiz with Python Image Carousel</h1>
+
+  <!-- Constant Image Carousel -->
+  <div class="carousel">
+    <img src="https://img.freepik.com/free-photo/computer-code-programming-technology_53876-124634.jpg" class="active" alt="Python Logo 1">
+    <img src="https://img.freepik.com/free-photo/programming-code-abstract-technology-background-software-developer-computer-script_34663-31.jpg" alt="Python Tech Image">
+    <img src="https://img.freepik.com/free-photo/programming-background-with-person-working-with-codes-computer_23-2150010129.jpg" alt="Python Coding Image">
+  </div>
+
+  <!-- Quiz Section -->
+  <div class="quiz-container">
+    <form id="quizForm">
+      <div class="question">
+        <p>1. What does CSS stand for?</p>
+        <label><input type="radio" name="q1" value="a"> Cascading Style Sheets</label>
+        <label><input type="radio" name="q1" value="b"> Creative Style System</label>
+        <label><input type="radio" name="q1" value="c"> Computer Style Syntax</label>
+      </div>
+
+      <div class="question">
+        <p>2. Which tag is used to link JavaScript in HTML?</p>
+        <label><input type="radio" name="q2" value="a"> &lt;script&gt;</label>
+        <label><input type="radio" name="q2" value="b"> &lt;link&gt;</label>
+        <label><input type="radio" name="q2" value="c"> &lt;js&gt;</label>
+      </div>
+
+      <div class="question">
+        <p>3. What does HTML stand for?</p>
+        <label><input type="radio" name="q3" value="a"> Hyper Text Markup Language</label>
+        <label><input type="radio" name="q3" value="b"> Hyperlinks and Text Management Language</label>
+        <label><input type="radio" name="q3" value="c"> Home Tool Markup Language</label>
+      </div>
+
+      <div class="question">
+        <p>4. Which symbol is used for ID selector in CSS?</p>
+        <label><input type="radio" name="q4" value="a"> . (dot)</label>
+        <label><input type="radio" name="q4" value="b"> # (hash)</label>
+        <label><input type="radio" name="q4" value="c"> * (star)</label>
+      </div>
+
+      <div class="question">
+        <p>5. Which is used to fetch data from API?</p>
+        <label><input type="radio" name="q5" value="a"> fetch()</label>
+        <label><input type="radio" name="q5" value="b"> getData()</label>
+        <label><input type="radio" name="q5" value="c"> retrieve()</label>
+      </div>
+
+      <div class="question">
+        <p>6. Which property makes websites responsive?</p>
+        <label><input type="radio" name="q6" value="a"> media queries</label>
+        <label><input type="radio" name="q6" value="b"> float</label>
+        <label><input type="radio" name="q6" value="c"> position</label>
+      </div>
+
+      <div class="question">
+        <p>7. JavaScript is ___?</p>
+        <label><input type="radio" name="q7" value="a"> A database language</label>
+        <label><input type="radio" name="q7" value="b"> A programming language</label>
+        <label><input type="radio" name="q7" value="c"> A styling tool</label>
+      </div>
+
+      <div class="question">
+        <p>8. Which HTML tag defines the largest heading?</p>
+        <label><input type="radio" name="q8" value="a"> &lt;h1&gt;</label>
+        <label><input type="radio" name="q8" value="b"> &lt;h6&gt;</label>
+        <label><input type="radio" name="q8" value="c"> &lt;head&gt;</label>
+      </div>
+
+      <div class="question">
+        <p>9. Which attribute specifies the image URL?</p>
+        <label><input type="radio" name="q9" value="a"> href</label>
+        <label><input type="radio" name="q9" value="b"> src</label>
+        <label><input type="radio" name="q9" value="c"> link</label>
+      </div>
+
+      <div class="question">
+        <p>10. Which method is used to write in console?</p>
+        <label><input type="radio" name="q10" value="a"> console.write()</label>
+        <label><input type="radio" name="q10" value="b"> console.print()</label>
+        <label><input type="radio" name="q10" value="c"> console.log()</label>
+      </div>
+
+      <button type="submit">Submit Quiz</button>
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    // Quiz Answers
+    const answers = {
+      q1: "a",
+      q2: "a",
+      q3: "a",
+      q4: "b",
+      q5: "a",
+      q6: "a",
+      q7: "b",
+      q8: "a",
+      q9: "b",
+      q10: "c"
+    };
+
+    document.getElementById("quizForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let score = 0;
+      const formData = new FormData(this);
+      for (let [q, ans] of Object.entries(answers)) {
+        if (formData.get(q) === ans) {
+          score++;
+        }
+      }
+      document.getElementById("result").textContent = `You scored ${score} out of 10!`;
+    });
+
+    // Constant Image Carousel
+    const images = document.querySelectorAll(".carousel img");
+    let current = 0;
+    setInterval(() => {
+      images[current].classList.remove("active");
+      current = (current + 1) % images.length;
+      images[current].classList.add("active");
+    }, 3000);
+  </script>
+
+</body>
+</html>
